@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmacoMap &mdash; Medverse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="fm-header">
+  <div><div class="fm-title">FarmacoMap<span class="dot">.</span></div></div>
+  <div class="fm-sub">96 fármacos &middot; Farmácia Escola UNICENTRO/CEDETEG &middot; classificação ATC/OMS</div>
+</header>
+
+<nav class="fm-tabs">
+  <button class="fm-tab active" data-view="map">Mapa mental</button>
+  <button class="fm-tab" data-view="search">Busca por classe</button>
+</nav>
+
+<main>
+  <section id="view-map">
+    <div class="map-wrap">
+      <div class="map-topbar">
+        <div class="map-hint">clique no círculo ou no rótulo pra expandir/recolher &middot; role a área pra navegar</div>
+        <div class="map-actions">
+          <button class="map-btn" id="btn-zoom-out" title="Diminuir zoom">&minus;</button>
+          <button class="map-btn" id="btn-zoom-reset" title="Redefinir zoom">100%</button>
+          <button class="map-btn" id="btn-zoom-in" title="Aumentar zoom">&plus;</button>
+          <button class="map-btn" id="btn-collapse">Recolher tudo</button>
+        </div>
+      </div>
+      <div class="map-scroll" id="map-scroll">
+        <div id="zoom-wrapper" style="position:relative;">
+          <svg class="map-svg" id="map-svg" style="transform-origin:0 0;"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="drawer">
+      <button class="drawer-close" id="drawer-close">&times;</button>
+      <div id="drawer-content"></div>
+    </div>
+  </section>
+
+  <section id="view-search">
+    <div class="search-layout">
+      <aside class="filters">
+        <h3>Filtrar</h3>
+        <div class="f-group">
+          <label class="f-label">Buscar fármaco</label>
+          <input type="text" id="f-text" placeholder="ex: losartana">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Grupo (ATC nível 1)</label>
+          <select id="f-grupo"><option value="">Todos os grupos</option></select>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Classe (ATC)</label>
+          <select id="f-classe" disabled><option value="">Todas as classes</option></select>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Subclasse (ATC)</label>
+          <select id="f-subclasse" disabled><option value="">Todas as subclasses</option></select>
+        </div>
+        <button class="f-clear" id="f-clear">Limpar filtros</button>
+      </aside>
+      <div>
+        <div class="result-count" id="result-count"></div>
+        <div class="card-grid" id="card-grid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
